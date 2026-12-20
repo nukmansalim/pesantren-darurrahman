@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Palet warna resmi Pondok Pesantren Darurrahman */
+  --color-primary: #2e7d5b;
+  --color-primary-dark: #1f5a41;
+  --color-primary-light: #3e9670;
+  --color-primary-soft: #f1f8f4;
+  --color-primary-tint: #dff0e6;
+
+  --color-gold: #c9a24b;
+  --color-gold-dark: #a68232;
+  --color-gold-soft: #f8f1e0;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7faf8;
+  --color-border: #dbe7df;
+  --color-ink: #1a2822;
+  --color-ink-muted: #4f635a;
+
+  /* Tipografi */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", system-ui, sans-serif;
+
+  /* Radius & bayangan lembut */
+  --shadow-card: 0 4px 20px -4px rgba(31, 90, 65, 0.08);
+  --shadow-card-hover: 0 12px 30px -6px rgba(31, 90, 65, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+.card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-surface:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-primary-tint);
+}

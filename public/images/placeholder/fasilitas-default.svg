@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Placeholder Fasilitas Pesantren">
+  <defs>
+    <linearGradient id="fasGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#286F51" />
+      <stop offset="100%" stop-color="#194834" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#fasGrad)" />
+  <path d="M330 295 L330 235 L400 185 L470 235 L470 295 Z" fill="none" stroke="#F1F8F4" stroke-width="4" stroke-linejoin="round" opacity="0.85" />
+  <rect x="380" y="250" width="40" height="45" fill="#C9A24B" opacity="0.9" />
+  <circle cx="400" cy="158" r="12" fill="#C9A24B" opacity="0.85" />
+  <text x="400" y="362" text-anchor="middle" fill="#F1F8F4" opacity="0.9" font-family="sans-serif" font-size="22" font-weight="600">Fasilitas Pesantren</text>
+</svg>

@@ -1,0 +1,249 @@
+// ==============================================================================
+// SKEMA PRISMA — Sistem Informasi Pondok Pesantren Darurrahman Sumenep
+// STATUS: DOKUMEN REFERENSI SAJA (Tahap 1 — Frontend First).
+// JANGAN jalankan prisma migrate/db push sampai masuk Tahap 7 (Backend).
+//
+// Database target : MariaDB lokal (kompatibel penuh dengan provider "mysql")
+// Nama database   : darurrahman
+// User database   : darur (password diisi sendiri di file .env)
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------------------------------------------
+// ENUMS
+// ------------------------------------------------------------------------------
+
+enum TipeBerita {
+  berita
+  pengumuman
+}
+
+enum StatusBerita {
+  draft
+  terbit
+}
+
+enum JenisProgram {
+  formal
+  diniyah
+}
+
+enum JenisTautan {
+  virtual_tour
+  instagram
+  youtube
+  facebook
+  lainnya
+}
+
+// ------------------------------------------------------------------------------
+// MODUL BERITA & GALERI
+// ------------------------------------------------------------------------------
+
+model Admin {
+  id            Int      @id @default(autoincrement())
+  nama          String   @db.VarChar(120)
+  email         String   @unique @db.VarChar(150)
+  password_hash String   @db.VarChar(255)
+  created_at    DateTime @default(now())
+
+  berita Berita[]
+
+  @@map("admin")
+}
+
+model Kategori {
+  id   Int    @id @default(autoincrement())
+  nama String @db.VarChar(100)
+  slug String @unique @db.VarChar(120)
+
+  berita Berita[]
+
+  @@map("kategori")
+}
+
+model Berita {
+  id          Int          @id @default(autoincrement())
+  admin_id    Int
+  kategori_id Int
+  tipe        TipeBerita   @default(berita)
+  judul       String       @db.VarChar(200)
+  slug        String       @unique @db.VarChar(220)
+  isi         String       @db.LongText
+  gambar      String?      @db.VarChar(255)
+  status      StatusBerita @default(draft)
+  created_at  DateTime     @default(now())
+
+  admin    Admin    @relation(fields: [admin_id], references: [id], onDelete: Restrict)
+  kategori Kategori @relation(fields: [kategori_id], references: [id], onDelete: Restrict)
+
+  @@index([admin_id])
+  @@index([kategori_id])
+  @@index([tipe, status, created_at])
+  @@map("berita")
+}
+
+model Album {
+  id        Int      @id @default(autoincrement())
+  judul     String   @db.VarChar(160)
+  slug      String   @unique @db.VarChar(180)
+  deskripsi String?  @db.Text
+  cover     String?  @db.VarChar(255)
+  tanggal   DateTime @db.Date
+
+  foto Foto[]
+
+  @@index([tanggal])
+  @@map("album")
+}
+
+model Foto {
+  id         Int     @id @default(autoincrement())
+  album_id   Int
+  file       String  @db.VarChar(255)
+  keterangan String? @db.VarChar(255)
+
+  album Album @relation(fields: [album_id], references: [id], onDelete: Cascade)
+
+  @@index([album_id])
+  @@map("foto")
+}
+
+// ------------------------------------------------------------------------------
+// MODUL PENDAFTARAN (PSB — Informasi saja, tanpa formulir online)
+// ------------------------------------------------------------------------------
+
+model InfoPendaftaran {
+  id            Int     @id @default(autoincrement())
+  tahun_ajaran  String  @unique @db.VarChar(20)
+  deskripsi     String  @db.Text
+  status_dibuka Boolean @default(true)
+  kontak        String  @db.VarChar(150)
+  brosur        String? @db.VarChar(255)
+  // Kolom tambahan (disetujui): penanda tahun ajaran aktif yang tampil di /pendaftaran
+  aktif         Boolean @default(false)
+
+  alur_pendaftaran AlurPendaftaran[]
+  persyaratan      Persyaratan[]
+  jadwal_psb       JadwalPsb[]
+
+  @@index([aktif])
+  @@map("info_pendaftaran")
+}
+
+model AlurPendaftaran {
+  id        Int    @id @default(autoincrement())
+  info_id   Int
+  urutan    Int    @default(1)
+  judul     String @db.VarChar(150)
+  deskripsi String @db.Text
+
+  info InfoPendaftaran @relation(fields: [info_id], references: [id], onDelete: Cascade)
+
+  @@index([info_id, urutan])
+  @@map("alur_pendaftaran")
+}
+
+model Persyaratan {
+  id        Int    @id @default(autoincrement())
+  info_id   Int
+  deskripsi String @db.VarChar(255)
+
+  info InfoPendaftaran @relation(fields: [info_id], references: [id], onDelete: Cascade)
+
+  @@index([info_id])
+  @@map("persyaratan")
+}
+
+model JadwalPsb {
+  id              Int      @id @default(autoincrement())
+  info_id         Int
+  gelombang       String   @db.VarChar(100)
+  tanggal_mulai   DateTime @db.Date
+  tanggal_selesai DateTime @db.Date
+  keterangan      String?  @db.VarChar(255)
+
+  info InfoPendaftaran @relation(fields: [info_id], references: [id], onDelete: Cascade)
+
+  @@index([info_id, tanggal_mulai])
+  @@map("jadwal_psb")
+}
+
+// ------------------------------------------------------------------------------
+// MODUL PROFIL & INFORMASI
+// ------------------------------------------------------------------------------
+
+model Profil {
+  id            Int     @id @default(autoincrement())
+  nama          String  @db.VarChar(160)
+  sejarah       String  @db.LongText
+  visi          String  @db.Text
+  misi          String  @db.Text
+  alamat        String  @db.VarChar(255)
+  telepon       String  @db.VarChar(40)
+  email         String  @db.VarChar(150)
+  tahun_berdiri String  @db.VarChar(50)
+  peta_embed    String? @db.Text
+
+  pengurus Pengurus[]
+
+  @@map("profil")
+}
+
+model Pengurus {
+  id        Int     @id @default(autoincrement())
+  profil_id Int
+  nama      String  @db.VarChar(140)
+  jabatan   String  @db.VarChar(140)
+  foto      String? @db.VarChar(255)
+  urutan    Int     @default(1)
+
+  profil Profil @relation(fields: [profil_id], references: [id], onDelete: Cascade)
+
+  @@index([profil_id, urutan])
+  @@map("pengurus")
+}
+
+model ProgramPendidikan {
+  id        Int          @id @default(autoincrement())
+  jenis     JenisProgram
+  // Kolom tambahan (disetujui): jenjang ringkas, mis. "SMP", "SMA", "Isti'dad", "Ulya"
+  jenjang   String       @db.VarChar(60)
+  nama      String       @db.VarChar(150)
+  slug      String       @unique @db.VarChar(170)
+  deskripsi String       @db.LongText
+  kurikulum String       @db.Text
+  gambar    String?      @db.VarChar(255)
+  urutan    Int          @default(1)
+
+  @@index([jenis, urutan])
+  @@map("program_pendidikan")
+}
+
+model Fasilitas {
+  id        Int     @id @default(autoincrement())
+  nama      String  @db.VarChar(140)
+  deskripsi String  @db.Text
+  foto      String? @db.VarChar(255)
+
+  @@map("fasilitas")
+}
+
+model TautanEksternal {
+  id    Int         @id @default(autoincrement())
+  nama  String      @db.VarChar(100)
+  jenis JenisTautan
+  url   String      @db.VarChar(500)
+  ikon  String?     @db.VarChar(60)
+
+  @@index([jenis])
+  @@map("tautan_eksternal")
+}

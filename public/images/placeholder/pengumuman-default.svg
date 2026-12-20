@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Placeholder Pengumuman Pesantren">
+  <defs>
+    <linearGradient id="annGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F5A41" />
+      <stop offset="100%" stop-color="#366E54" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#annGrad)" />
+  <circle cx="160" cy="110" r="150" fill="#C9A24B" opacity="0.2" />
+  <circle cx="680" cy="430" r="170" fill="#F1F8F4" opacity="0.08" />
+  <path d="M348 256 L424 220 L424 292 Z" fill="none" stroke="#F1F8F4" stroke-width="4" stroke-linejoin="round" opacity="0.8" />
+  <path d="M438 238 Q458 256 438 274" fill="none" stroke="#C9A24B" stroke-width="4" stroke-linecap="round" />
+  <path d="M452 224 Q482 256 452 288" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+  <text x="400" y="362" text-anchor="middle" fill="#F1F8F4" opacity="0.9" font-family="sans-serif" font-size="22" font-weight="600">Pengumuman Resmi</text>
+</svg>

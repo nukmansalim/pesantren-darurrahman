@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Placeholder Berita Pesantren">
+  <defs>
+    <linearGradient id="newsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E7D5B" />
+      <stop offset="100%" stop-color="#1F5A41" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#newsGrad)" />
+  <circle cx="660" cy="110" r="140" fill="#C9A24B" opacity="0.16" />
+  <circle cx="140" cy="440" r="180" fill="#F1F8F4" opacity="0.08" />
+  <path d="M350 205 L450 205 A12 12 0 0 1 462 217 L462 293 A12 12 0 0 1 450 305 L350 305 A12 12 0 0 1 338 293 L338 217 A12 12 0 0 1 350 205 Z" fill="none" stroke="#F1F8F4" stroke-width="4" opacity="0.7" />
+  <path d="M358 232 L442 232 M358 256 L422 256 M358 278 L402 278" stroke="#C9A24B" stroke-width="4" stroke-linecap="round" />
+  <text x="400" y="362" text-anchor="middle" fill="#F1F8F4" opacity="0.88" font-family="sans-serif" font-size="22" font-weight="600">Berita &amp; Kegiatan</text>
+</svg>

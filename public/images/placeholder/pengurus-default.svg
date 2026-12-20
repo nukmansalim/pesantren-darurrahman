@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Placeholder Foto Pengurus">
+  <defs>
+    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4F2EA" />
+      <stop offset="100%" stop-color="#C8E4D4" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#avatarGrad)" />
+  <circle cx="200" cy="154" r="64" fill="#2E7D5B" opacity="0.85" />
+  <path d="M84 358 C92 276 138 238 200 238 C262 238 308 276 316 358 Z" fill="#1F5A41" opacity="0.88" />
+  <circle cx="200" cy="200" r="186" fill="none" stroke="#C9A24B" stroke-width="4" opacity="0.35" />
+</svg>

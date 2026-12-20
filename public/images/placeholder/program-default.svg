@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Placeholder Program Pendidikan">
+  <defs>
+    <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F8F4" />
+      <stop offset="100%" stop-color="#D4EADF" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#progGrad)" />
+  <rect x="60" y="50" width="680" height="420" rx="28" fill="none" stroke="#2E7D5B" stroke-opacity="0.16" stroke-width="3" />
+  <path d="M320 215 Q400 185 400 225 L400 305 Q360 285 320 305 Z" fill="#2E7D5B" opacity="0.88" />
+  <path d="M480 215 Q400 185 400 225 L400 305 Q440 285 480 305 Z" fill="#1F5A41" opacity="0.92" />
+  <circle cx="400" cy="160" r="14" fill="#C9A24B" />
+  <text x="400" y="362" text-anchor="middle" fill="#1F5A41" font-family="sans-serif" font-size="22" font-weight="600">Program Pendidikan</text>
+</svg>
