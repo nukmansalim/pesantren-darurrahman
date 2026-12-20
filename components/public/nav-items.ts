@@ -24,12 +24,17 @@ export const PUBLIC_NAV_ITEMS: PublicNavItem[] = [
   { label: "Galeri", href: "/galeri", matchPrefix: true },
 ];
 
-/** Daftar tautan lengkap untuk Footer & Drawer Mobile (termasuk Informasi Pendaftaran). */
+/** Daftar tautan lengkap untuk Footer & Drawer Mobile (termasuk Prestasi Alumni & Informasi Pendaftaran). */
 export const FULL_NAV_ITEMS: PublicNavItem[] = [
   ...PUBLIC_NAV_ITEMS.map((item) => ({
     ...item,
     label: item.fullLabel ?? item.label,
   })),
+  {
+    label: "Prestasi Alumni",
+    href: "/prestasi-alumni",
+    matchPrefix: true,
+  },
   {
     label: "Informasi Pendaftaran",
     href: "/pendaftaran",

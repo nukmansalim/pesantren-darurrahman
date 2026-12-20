@@ -1,4 +1,12 @@
+export { BeritaTerbaru } from "./BeritaTerbaru";
+export { GalleryTeaser } from "./GalleryTeaser";
 export { GoldPillButton } from "./GoldPillButton";
 export { HeroSlider } from "./HeroSlider";
+export { PengasuhSpotlight } from "./PengasuhSpotlight";
+export { PengurusPreview } from "./PengurusPreview";
+export { PrestasiAlumni } from "./PrestasiAlumni";
+export { PrestasiCard } from "./PrestasiCard";
+export { SectionHeading } from "./SectionHeading";
 export { StatCounterGrid, type StatItem } from "./StatCounter";
 export { VideoProfilShowcase } from "./VideoProfilShowcase";
+export { VisiMisiCards } from "./VisiMisiCards";
