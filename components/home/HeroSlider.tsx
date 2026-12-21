@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { SocialIcon } from "@/components/public/SocialIcon";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,8 @@ interface HeroSlide {
   ctaExternal?: boolean;
   bgClass: string;
   placeholderLabel: string;
+  /** Path foto latar di folder public, mis. "/images/hero/hero-1.jpg" (disarankan 1920x1080). Kosongkan untuk memakai latar warna. */
+  foto?: string;
 }
 
 interface HeroSliderProps {
@@ -38,6 +41,7 @@ export function HeroSlider({
       ctaHref: "/pendaftaran",
       bgClass: "from-[#174634] via-[#246349] to-[#1A3E32]",
       placeholderLabel: "Foto Placeholder 1A — Latar Hero Utama Pesantren",
+      foto: "/images/hero/hero-1.jpg", // ganti mis. "/images/hero/hero-1.jpg"
     },
     {
       badge: "Pendidikan Terpadu",
@@ -48,6 +52,7 @@ export function HeroSlider({
       ctaHref: "/program-pendidikan",
       bgClass: "from-[#1E4F3D] via-[#2A6F55] to-[#214536]",
       placeholderLabel: "Foto Placeholder 1B — Latar Kegiatan Belajar Santri",
+      foto: "/images/hero/hero-2.jpg", // ganti mis. "/images/hero/hero-2.jpg"
     },
     {
       badge: "Jelajahi Pesantren",
@@ -59,6 +64,7 @@ export function HeroSlider({
       ctaExternal: Boolean(virtualTour),
       bgClass: "from-[#1B4938] via-[#2D6650] to-[#1A3D2F]",
       placeholderLabel: "Foto Placeholder 1C — Latar Lingkungan & Masjid",
+      foto: "/images/hero/hero-4.jpg", // ganti mis. "/images/hero/hero-3.jpg"
     },
   ];
 
@@ -91,7 +97,7 @@ export function HeroSlider({
       aria-label="Sorotan Utama"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-primary-dark text-white"
+      className="relative flex flex-col justify-center overflow-hidden bg-primary-dark text-white md:min-h-[min(calc(100svh-111px),860px)]"
     >
       {/* Background slider placeholder berwarna (mudah diganti foto asli nanti) */}
       {slides.map((slide, idx) => (
@@ -104,33 +110,49 @@ export function HeroSlider({
             idx === active ? "opacity-100" : "opacity-0",
           )}
         >
-          {/* Ornamen geometris halus bernuansa islami */}
-          <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
-          <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/8 blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-[0.07]"
-            style={{
-              backgroundImage:
-                "linear-gradient(45deg, #ffffff 1px, transparent 1px), linear-gradient(-45deg, #c9a24b 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
+          {slide.foto ? (
+            <Image
+              src={slide.foto}
+              alt=""
+              fill
+              priority={idx === 0}
+              quality={80}
+              sizes="100vw"
+              className="object-cover object-[center_40%]"
+            />
+          ) : (
+            <>
+              {/* Ornamen geometris halus bernuansa islami (latar sementara tanpa foto) */}
+              <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
+              <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/8 blur-3xl" />
+              <div
+                className="absolute inset-0 opacity-[0.07]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(45deg, #ffffff 1px, transparent 1px), linear-gradient(-45deg, #c9a24b 1px, transparent 1px)",
+                  backgroundSize: "48px 48px",
+                }}
+              />
+            </>
+          )}
         </div>
       ))}
 
       {/* Dark scrim agar teks selalu kontras & mudah dibaca */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#10261D]/45"
+        className="absolute inset-0 bg-gradient-to-r from-[#10261D]/80 via-[#10261D]/50 to-[#10261D]/20"
       />
 
       {/* Label halus penanda placeholder foto */}
-      <div className="pointer-events-none absolute bottom-3 left-4 z-10 hidden rounded-md bg-black/30 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white/75 backdrop-blur-sm sm:block">
-        {current.placeholderLabel}
-      </div>
+      {!current.foto && (
+        <div className="pointer-events-none absolute bottom-3 left-4 z-10 hidden rounded-md bg-black/30 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white/75 backdrop-blur-sm sm:block">
+          {current.placeholderLabel}
+        </div>
+      )}
 
       {/* Konten utama hero */}
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8 lg:py-28">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8 lg:py-28">
         {/* Rail kiri: FOLLOW US vertikal (tampil di desktop) */}
         <div className="hidden lg:col-span-1 lg:flex lg:flex-col lg:items-center lg:gap-4">
           <span

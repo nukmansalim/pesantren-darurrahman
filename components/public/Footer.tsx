@@ -28,7 +28,7 @@ export function Footer({ profil, virtualTour, mediaSosial }: FooterProps) {
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
-                src="/images/placeholder/logo-darurrahman.svg"
+                src="/images/logo-darurrahman.png"
                 alt={`Logo ${profil.nama}`}
                 width={44}
                 height={44}

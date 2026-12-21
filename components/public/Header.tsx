@@ -56,7 +56,7 @@ export function Header({ profil, virtualTour, mediaSosial }: HeaderProps) {
             className="flex min-w-0 shrink items-center gap-2 sm:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
           >
             <Image
-              src="/images/placeholder/logo-darurrahman.svg"
+              src="/images/logo-darurrahman.png"
               alt={`Logo ${profil.nama}`}
               width={40}
               height={40}

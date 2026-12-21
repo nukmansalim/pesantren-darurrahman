@@ -92,7 +92,7 @@ export function MobileDrawer({
             className="flex min-w-0 items-center gap-2.5"
           >
             <Image
-              src="/images/placeholder/logo-darurrahman.svg"
+              src="/images/logo-darurrahman.png"
               alt={`Logo ${profil.nama}`}
               width={36}
               height={36}
